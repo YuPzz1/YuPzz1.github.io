@@ -42,12 +42,15 @@
     hideTimer = setTimeout(hideBubble, 3000);
   });
 
-  document.addEventListener('click', function (e) {
-    if (!avatar.contains(e.target)) {
-      hideBubble();
-    }
-  });
+  function handleOutsideInteraction(e) {
+    if (e.target === avatar || avatar.contains(e.target)) return;
+    hideBubble();
+  }
 
+  document.addEventListener('click', handleOutsideInteraction);
+  document.addEventListener('pointerdown', handleOutsideInteraction, { passive: true });
+  document.addEventListener('touchstart', handleOutsideInteraction, { passive: true });
   window.addEventListener('scroll', hideBubble, { passive: true });
+  window.addEventListener('touchmove', hideBubble, { passive: true });
 })();
 </script>

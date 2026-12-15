@@ -162,7 +162,10 @@ h1:before, .anchor:before {
     img#avatar-poke-target {
         cursor: pointer;
         user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
         transition: transform 0.2s ease;
 
         &:hover {
