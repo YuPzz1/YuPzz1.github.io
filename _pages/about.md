@@ -49,7 +49,11 @@ My current tech stack centers on software development, particularly Java full-st
 - *2024.09* Outstanding New Student Second-Class Scholarship.
 
 # 📖 Educations
-- *2024.09 - (now)*, Wuhan University undergraduate. 
+- *2024.09 - (now)*, Wuhan University undergraduate.
+
+# 🧑‍🏫 Teaching
+- *2026.09 - 2026.12*, Teaching Assistant, *C++ Programming*, Wuhan University.
+- *2026.02 - 2026.06*, Teaching Assistant, *Data Structures*, Wuhan University.
 
 <!-- # 💬 Invited Talks
 - *2021.06*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
