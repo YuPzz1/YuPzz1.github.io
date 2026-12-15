@@ -6,8 +6,9 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title: "Yupeng Jiang"
+title: "Yupeng Jiang (姜宇鹏)"
 description: "a Wuhan University undergraduate"
+url: "https://yupzz1.github.io"
 repository: "YuPzz1/YuPzz1.github.io"
 # google_scholar_stats_use_cdn: true
 
