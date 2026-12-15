@@ -55,10 +55,16 @@ My current tech stack centers on software development, particularly Java full-st
 - *2026.09 - 2026.12*, Teaching Assistant, *C++ Programming*, Wuhan University.
 - *2026.02 - 2026.06*, Teaching Assistant, *Data Structures*, Wuhan University.
 
-<div class="visitor-counter">
-  <a href="https://info.flagcounter.com/67tG" target="_blank" rel="noopener noreferrer">
-    <img src="https://s05.flagcounter.com/count2/67tG/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" loading="lazy">
-  </a>
+<div class="page-footer-bar">
+  <div class="visitor-counter">
+    <a href="https://info.flagcounter.com/67tG" target="_blank" rel="noopener noreferrer">
+      <img src="https://s05.flagcounter.com/count2/67tG/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" loading="lazy">
+    </a>
+  </div>
+  <div class="footer-credit">
+    <p>Updated in December 2026</p>
+    <p>Thanks <a href="https://github.com/RayeRen" target="_blank" rel="noopener noreferrer">Yi Ren</a> for this amazing homepage template.</p>
+  </div>
 </div>
 
 <!-- # 💬 Invited Talks
