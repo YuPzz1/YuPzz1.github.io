@@ -6,7 +6,7 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title: "YuPeng Jiang - HomePage"
+title: "YuPeng Jiang"
 description: "a Wuhan University undergraduate"
 repository: "YuPzz1/YuPzz1.github.io"
 # google_scholar_stats_use_cdn: true
@@ -21,7 +21,7 @@ baidu_site_verification: # get baidu_site_verification from https://ziyuan.baidu
 
 # Site Author
 author:
-  name: "YuPeng Jiang 姜宇鹏"
+  name: "Yupeng Jiang 姜宇鹏"
   avatar: "images/personal_image.jpg"
   bio: "peace & love"
   location: "Wuhan, China"
