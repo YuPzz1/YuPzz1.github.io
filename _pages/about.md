@@ -19,7 +19,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-coming soon
+My current tech stack centers on software development, particularly Java full-stack and AI agent development. Alongside diving deeper into AI, I am researching dataset distillation—always learning, always growing.
 
 
 <!-- # 🔥 News
@@ -46,6 +46,7 @@ coming soon
 - *2026.10* Huawei Scholarship.
 - *2026.09* First-Class Scholarship (top 5%).
 - *2025.09* First-Class Scholarship (top 5%).
+- *2024.09* Outstanding New Student Second-Class Scholarship.
 
 # 📖 Educations
 - *2024.09 - (now)*, Wuhan University undergraduate. 
