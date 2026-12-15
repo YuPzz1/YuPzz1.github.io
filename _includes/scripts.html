@@ -4,3 +4,37 @@
 {% comment %}
 {% include fetch_google_scholar_stats.html %}
 {% endcomment %}
+<script>
+(function () {
+  var avatar = document.getElementById('avatar-poke-target');
+  var bubble = document.getElementById('avatar-bubble');
+  if (!avatar || !bubble) return;
+
+  var clickCount = 0;
+  var hideTimer = null;
+
+  avatar.addEventListener('click', function () {
+    clickCount += 1;
+
+    avatar.classList.remove('is-poked');
+    void avatar.offsetWidth;
+    avatar.classList.add('is-poked');
+
+    if (clickCount >= 5) {
+      bubble.textContent = 'Okay okay, stop poking me 😆';
+      bubble.classList.add('is-teasing');
+    } else {
+      bubble.textContent = 'Hey! Nice to meet you 👋';
+      bubble.classList.remove('is-teasing');
+    }
+
+    bubble.classList.add('is-visible');
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      bubble.classList.remove('is-visible');
+      clickCount = 0;
+    }, 3000);
+  });
+})();
+</script>

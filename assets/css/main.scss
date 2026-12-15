@@ -155,3 +155,82 @@ h1:before, .anchor:before {
         }
     }
 }
+
+.author__avatar {
+    position: relative;
+
+    img#avatar-poke-target {
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: scale(1.03);
+        }
+
+        &.is-poked {
+            animation: avatar-poke-bounce 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+    }
+
+    .avatar-bubble {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        z-index: 30;
+        padding: 0.45em 0.85em;
+        background: #ffffff;
+        color: #222222;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        font-size: 0.85rem;
+        line-height: 1.4;
+        white-space: nowrap;
+        max-width: calc(100vw - 2rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(-6px) scale(0.95);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 24px;
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            border-left: 1px solid #e0e0e0;
+            transform: rotate(45deg);
+        }
+
+        &.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        &.is-teasing {
+            background: #fff8eb;
+            border-color: #f3d19e;
+
+            &::before {
+                background: #fff8eb;
+                border-top-color: #f3d19e;
+                border-left-color: #f3d19e;
+            }
+        }
+    }
+}
+
+@keyframes avatar-poke-bounce {
+    0%   { transform: scale(1) rotate(0deg); }
+    25%  { transform: scale(0.93) rotate(-4deg); }
+    55%  { transform: scale(1.06) rotate(4deg); }
+    80%  { transform: scale(0.98) rotate(-1.5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
