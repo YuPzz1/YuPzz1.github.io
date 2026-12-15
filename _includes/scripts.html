@@ -13,7 +13,15 @@
   var clickCount = 0;
   var hideTimer = null;
 
-  avatar.addEventListener('click', function () {
+  function hideBubble() {
+    if (!bubble.classList.contains('is-visible')) return;
+    bubble.classList.remove('is-visible');
+    clickCount = 0;
+    clearTimeout(hideTimer);
+  }
+
+  avatar.addEventListener('click', function (e) {
+    e.stopPropagation();
     clickCount += 1;
 
     avatar.classList.remove('is-poked');
@@ -31,10 +39,15 @@
     bubble.classList.add('is-visible');
 
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () {
-      bubble.classList.remove('is-visible');
-      clickCount = 0;
-    }, 3000);
+    hideTimer = setTimeout(hideBubble, 3000);
   });
+
+  document.addEventListener('click', function (e) {
+    if (!avatar.contains(e.target)) {
+      hideBubble();
+    }
+  });
+
+  window.addEventListener('scroll', hideBubble, { passive: true });
 })();
 </script>
