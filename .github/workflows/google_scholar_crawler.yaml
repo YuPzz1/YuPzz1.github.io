@@ -1,9 +1,11 @@
 name: Get Citation Data
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  workflow_dispatch:
+  # 暂时关闭自动触发，后续配置好 GOOGLE_SCHOLAR_ID 后取消下面注释即可
+  # page_build:
+  # schedule:
+  #   - cron: '0 8 * * *'
 
 jobs:
   build:
