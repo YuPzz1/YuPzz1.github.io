@@ -14,7 +14,7 @@
   margin-bottom: 1em;
 
   @include breakpoint($large) {
-    @include span(2 of 12);
+    @include span(2.6 of 12);
     opacity: 1;
     -webkit-transition: opacity 0.2s ease-in-out;
             transition: opacity 0.2s ease-in-out;
@@ -131,6 +131,9 @@
 .sidebar .author__name {
   @include breakpoint($medium) {
     font-size: $type-size-3;
+  }
+  @include breakpoint($large) {
+    white-space: nowrap;
   }
   font-family: $sans-serif;
   font-size: $type-size-4;
