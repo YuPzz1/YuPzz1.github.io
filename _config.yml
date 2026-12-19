@@ -19,6 +19,8 @@ google_analytics_id: # get google_analytics_id from https://analytics.google.com
 google_site_verification: "zkS4-75XEZPMrQshtKZ3SPS_i3p6bgdoRURJynHddCk"
 bing_site_verification: "855314E2BFCE1389C1E114A3205D0974"
 baidu_site_verification: # get baidu_site_verification from https://ziyuan.baidu.com/login/index?u=/site/index
+twitter:
+  username: "alexzz1yu"
 
 # Site Author
 author:
@@ -41,7 +43,7 @@ author:
   github: "YuPzz1"
   google_plus:
   keybase:
-  instagram:
+  instagram: "alexzz1yu"
   impactstory: # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm:
   linkedin: # e.g., "linkedin username"
@@ -52,7 +54,7 @@ author:
   stackoverflow: # http://stackoverflow.com/users/123456/username
   steam:
   tumblr:
-  twitter:
+  twitter: "alexzz1yu"
   vine:
   weibo:
   xing:
