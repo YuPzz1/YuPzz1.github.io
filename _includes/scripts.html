@@ -53,4 +53,72 @@
   window.addEventListener('scroll', hideBubble, { passive: true });
   window.addEventListener('touchmove', hideBubble, { passive: true });
 })();
+
+(function () {
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById('theme-toggle');
+  var flagImg = document.querySelector('.visitor-counter img');
+  var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function updateFlagCounter(theme) {
+    if (!flagImg || !flagImg.src) return;
+    if (theme === 'dark') {
+      flagImg.src = flagImg.src.replace(
+        /\/bg_[0-9A-Fa-f]{6}\/txt_[0-9A-Fa-f]{6}\/border_[0-9A-Fa-f]{6}\//,
+        '/bg_161B22/txt_E6EDF3/border_30363D/'
+      );
+    } else {
+      flagImg.src = flagImg.src.replace(
+        /\/bg_[0-9A-Fa-f]{6}\/txt_[0-9A-Fa-f]{6}\/border_[0-9A-Fa-f]{6}\//,
+        '/bg_FFFFFF/txt_000000/border_CCCCCC/'
+      );
+    }
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (toggleBtn) {
+      var isDark = theme === 'dark';
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      toggleBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    updateFlagCounter(theme);
+  }
+
+  var initialTheme = root.getAttribute('data-theme') || 'light';
+  applyTheme(initialTheme);
+
+  window.requestAnimationFrame(function () {
+    root.classList.add('theme-ready');
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      applyTheme(next);
+    });
+  }
+
+  if (mediaQuery) {
+    var handleSystemChange = function (e) {
+      var saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch (err) {}
+      if (saved !== 'dark' && saved !== 'light') {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    };
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handleSystemChange);
+    } else if (mediaQuery.addListener) {
+      mediaQuery.addListener(handleSystemChange);
+    }
+  }
+})();
 </script>

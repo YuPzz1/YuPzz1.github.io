@@ -237,3 +237,322 @@ h1:before, .anchor:before {
     80%  { transform: scale(0.98) rotate(-1.5deg); }
     100% { transform: scale(1) rotate(0deg); }
 }
+
+/* ==========================================================================
+   Theme Toggle & Dark Mode
+   ========================================================================== */
+
+.masthead__menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    .greedy-nav {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.theme-toggle {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid $border-color;
+    border-radius: 9999px;
+    background: transparent;
+    color: $gray;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: $dark-gray;
+        border-color: mix(#000, $border-color, 12%);
+    }
+
+    &:active {
+        transform: scale(0.92);
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 2px rgba(34, 75, 141, 0.35);
+    }
+
+    &__icon {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    &__icon--sun {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    &__icon--moon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+html.theme-ready {
+    &,
+    body,
+    .masthead,
+    .greedy-nav,
+    .greedy-nav .hidden-links,
+    .author__urls,
+    .page-footer-bar,
+    .paper-box {
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+}
+
+html[data-theme="dark"] {
+    background-color: #0f1419;
+    color: #e6edf3;
+
+    body {
+        background-color: #0f1419;
+        color: #e6edf3;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: #f0f6fc;
+    }
+
+    a {
+        color: #6cb6ff;
+
+        &:visited {
+            color: #8cc6ff;
+        }
+
+        &:hover {
+            color: #a5d6ff;
+        }
+    }
+
+    hr {
+        border-top-color: #30363d;
+    }
+
+    blockquote {
+        border-left-color: #3b434b;
+        color: #9aa4b2;
+    }
+
+    code,
+    pre {
+        background-color: #161b22;
+        color: #e6edf3;
+        border-color: #30363d;
+    }
+
+    table,
+    th,
+    td {
+        border-color: #30363d;
+    }
+
+    thead {
+        background-color: #161b22;
+    }
+
+    .masthead {
+        background-color: #161b22;
+        border-bottom-color: #30363d;
+    }
+
+    .greedy-nav {
+        background-color: #161b22;
+
+        a {
+            color: #c9d1d9;
+
+            &:hover {
+                color: #f0f6fc;
+            }
+        }
+
+        .visible-links a:before {
+            background: #6cb6ff;
+        }
+
+        button {
+            background-color: #21262d;
+            color: #e6edf3;
+        }
+
+        .hidden-links {
+            background-color: #161b22;
+            border-color: #30363d;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+            &:before {
+                border-color: #30363d transparent;
+            }
+
+            &:after {
+                border-color: #161b22 transparent;
+            }
+
+            li {
+                border-bottom-color: #30363d;
+            }
+
+            a:hover {
+                color: #f0f6fc;
+                background-color: #21262d;
+            }
+        }
+    }
+
+    .theme-toggle {
+        border-color: #30363d;
+        color: #e6edf3;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: #484f58;
+            color: #ffd866;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 2px rgba(108, 182, 255, 0.45);
+        }
+
+        &__icon--sun {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        &__icon--moon {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+    }
+
+    .author__avatar img {
+        border-color: #30363d;
+    }
+
+    .author__name {
+        color: #f0f6fc;
+    }
+
+    .author__bio {
+        color: #9aa4b2;
+    }
+
+    .author__urls {
+        background-color: #161b22;
+        border-color: #30363d;
+        color: #c9d1d9;
+
+        @include breakpoint($large) {
+            background-color: transparent;
+        }
+
+        &:before {
+            border-color: #30363d transparent;
+        }
+
+        &:after {
+            border-color: #161b22 transparent;
+        }
+
+        a {
+            color: #c9d1d9;
+
+            &:hover {
+                color: #f0f6fc;
+            }
+        }
+    }
+
+    .author__urls_sm {
+        a {
+            color: #c9d1d9;
+
+            &:hover {
+                color: #f0f6fc;
+            }
+        }
+    }
+
+    .social-icons {
+        .fa,
+        .fas,
+        .fa-github,
+        .fa-github-alt,
+        .fa-github-square,
+        .fa-x-twitter {
+            color: #e6edf3;
+        }
+
+        .fa-instagram {
+            color: #8cb4d8;
+        }
+    }
+
+    .author__avatar .avatar-bubble {
+        background: #1c2128;
+        color: #e6edf3;
+        border-color: #30363d;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+
+        &::before {
+            background: #1c2128;
+            border-top-color: #30363d;
+            border-left-color: #30363d;
+        }
+
+        &.is-teasing {
+            background: #2b2416;
+            border-color: #7c5c26;
+
+            &::before {
+                background: #2b2416;
+                border-top-color: #7c5c26;
+                border-left-color: #7c5c26;
+            }
+        }
+    }
+
+    .paper-box {
+        border-bottom-color: #30363d;
+
+        .paper-box-image img {
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.55);
+        }
+    }
+
+    .badge {
+        background-color: #1f6feb;
+        color: #ffffff;
+    }
+
+    .page-footer-bar {
+        border-top-color: #30363d;
+
+        .footer-credit {
+            color: #9aa4b2;
+
+            a,
+            a:visited,
+            a:hover {
+                color: #6cb6ff;
+            }
+        }
+    }
+}
