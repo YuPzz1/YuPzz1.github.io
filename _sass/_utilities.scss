@@ -263,6 +263,10 @@ body:hover .visually-hidden button {
     color: $twitter-color;
   }
 
+  .fa-x-twitter {
+    color: #000;
+  }
+
   .fa-vimeo,
   .fa-vimeo-square {
     color: $vimeo-color;
@@ -281,6 +285,16 @@ body:hover .visually-hidden button {
   .fa-xing,
   .fa-xing-square {
     color: $xing-color;
+  }
+}
+
+.fa-x-twitter {
+  svg {
+    display: inline-block;
+    width: 0.95em;
+    height: 0.95em;
+    vertical-align: -0.125em;
+    fill: currentColor;
   }
 }
 
