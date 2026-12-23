@@ -42,7 +42,7 @@ My current tech stack centers on software development, particularly Java full-st
 
 <!-- - [Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet](https://github.com), A, B, C, **CVPR 2020** -->
 
-# 🎖 Honors and Awards
+# 🏆 Honors and Awards
 - *2026.10* Huawei Scholarship.
 - *2026.09* First-Class Scholarship (top 5%).
 - *2025.09* First-Class Scholarship (top 5%).
