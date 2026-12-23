@@ -57,23 +57,7 @@
 (function () {
   var root = document.documentElement;
   var toggleBtn = document.getElementById('theme-toggle');
-  var flagImg = document.querySelector('.visitor-counter img');
   var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-  function updateFlagCounter(theme) {
-    if (!flagImg || !flagImg.src) return;
-    if (theme === 'dark') {
-      flagImg.src = flagImg.src.replace(
-        /\/bg_[0-9A-Fa-f]{6}\/txt_[0-9A-Fa-f]{6}\/border_[0-9A-Fa-f]{6}\//,
-        '/bg_1D2128/txt_C5CDD6/border_2E343E/'
-      );
-    } else {
-      flagImg.src = flagImg.src.replace(
-        /\/bg_[0-9A-Fa-f]{6}\/txt_[0-9A-Fa-f]{6}\/border_[0-9A-Fa-f]{6}\//,
-        '/bg_FFFFFF/txt_000000/border_CCCCCC/'
-      );
-    }
-  }
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -83,7 +67,6 @@
       toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
       toggleBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     }
-    updateFlagCounter(theme);
   }
 
   var initialTheme = root.getAttribute('data-theme') || 'light';

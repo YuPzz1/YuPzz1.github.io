@@ -121,6 +121,7 @@ h1:before, .anchor:before {
         width: 100%;
 
         a {
+            position: relative;
             display: inline-block;
             max-width: 100%;
             text-decoration: none;
@@ -132,6 +133,19 @@ h1:before, .anchor:before {
             height: auto;
             border: 0;
             border-radius: 4px;
+        }
+
+        .flag-counter--light {
+            opacity: 1;
+        }
+
+        .flag-counter--dark {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
         }
     }
 
@@ -315,6 +329,10 @@ html.theme-ready {
     .page-footer-bar,
     .paper-box {
         transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .visitor-counter .flag-counter {
+        transition: opacity 0.25s ease;
     }
 }
 
@@ -549,6 +567,16 @@ html[data-theme="dark"] {
 
     .page-footer-bar {
         border-top-color: #2e343e;
+
+        .visitor-counter {
+            .flag-counter--light {
+                opacity: 0;
+            }
+
+            .flag-counter--dark {
+                opacity: 1;
+            }
+        }
 
         .footer-credit {
             color: #8d96a2;
